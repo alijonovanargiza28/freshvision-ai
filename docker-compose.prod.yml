@@ -1,0 +1,49 @@
+# Deployment template only: TLS, secret management, backups and security review are required.
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: freshvision
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+      POSTGRES_DB: freshvision
+    volumes: ["freshvision-prod-db:/var/lib/postgresql/data"]
+    healthcheck: {test: ["CMD-SHELL", "pg_isready -U freshvision -d freshvision"], interval: 10s, timeout: 5s, retries: 10}
+    restart: unless-stopped
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes: ["freshvision-prod-redis:/data"]
+    restart: unless-stopped
+  ai:
+    build: ./ai-service
+    environment: {MODEL_WEIGHTS: "${MODEL_WEIGHTS_CONTAINER:-}", MODEL_VERSION: "${MODEL_VERSION:-unconfigured}"}
+    volumes: ["./ml/models:/models:ro"]
+    restart: unless-stopped
+  backend:
+    build: ./backend
+    environment:
+      DATABASE_URL: postgresql://freshvision:${POSTGRES_PASSWORD}@postgres:5432/freshvision
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET}
+      AI_SERVICE_URL: http://ai:8100
+      INSPECTION_STORAGE_DIR: /data/inspections
+      FRONTEND_ORIGIN: ${FRONTEND_ORIGIN:?Set FRONTEND_ORIGIN}
+      HOST: 0.0.0.0
+    volumes: ["freshvision-prod-images:/data/inspections"]
+    depends_on:
+      postgres: {condition: service_healthy}
+    restart: unless-stopped
+  frontend:
+    build: ./frontend
+    environment: {BACKEND_URL: "http://backend:4100", AI_SERVICE_URL: "http://ai:8100", HOSTNAME: "0.0.0.0"}
+    depends_on: [backend]
+    restart: unless-stopped
+  nginx:
+    image: nginx:1.27-alpine
+    volumes: ["./docker/nginx.conf:/etc/nginx/nginx.conf:ro"]
+    ports: ["127.0.0.1:8080:8080"]
+    depends_on: [frontend]
+    restart: unless-stopped
+volumes:
+  freshvision-prod-db:
+  freshvision-prod-redis:
+  freshvision-prod-images:

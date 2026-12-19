@@ -1,0 +1,246 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  SUPERVISOR
+  OPERATOR
+}
+
+enum UserStatus {
+  ACTIVE
+  DISABLED
+}
+
+enum Quality {
+  FRESH
+  DAMAGED
+  ROTTEN
+  UNCERTAIN
+}
+
+enum SourceType {
+  IMAGE
+  VIDEO
+  CAMERA
+}
+
+enum BatchStatus {
+  OPEN
+  COMPLETED
+}
+
+enum Decision {
+  PASS
+  REVIEW_REQUIRED
+  FAIL
+}
+
+enum AlertSeverity {
+  INFO
+  WARNING
+  CRITICAL
+}
+
+enum AlertStatus {
+  OPEN
+  ACKNOWLEDGED
+  RESOLVED
+}
+
+enum ReviewStatus {
+  PENDING
+  APPROVED
+  CORRECTED
+  REJECTED
+}
+
+model User {
+  id            String            @id @default(uuid())
+  name          String
+  email         String            @unique
+  passwordHash  String
+  role          Role              @default(OPERATOR)
+  status        UserStatus        @default(ACTIVE)
+  tokenVersion  Int               @default(0)
+  createdAt     DateTime          @default(now())
+  updatedAt     DateTime          @updatedAt
+  inspections   Inspection[]
+  batches       InspectionBatch[]
+  reviews       Detection[]       @relation("Reviewer")
+  alerts        Alert[]           @relation("Acknowledger")
+  reports       Report[]
+  auditLogs     AuditLog[]
+  refreshTokens RefreshToken[]
+}
+
+model RefreshToken {
+  id        String    @id @default(uuid())
+  userId    String
+  tokenHash String    @unique
+  expiresAt DateTime
+  revokedAt DateTime?
+  createdAt DateTime  @default(now())
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model FruitType {
+  id          String            @id @default(uuid())
+  name        String
+  code        String            @unique
+  description String?
+  imageUrl    String?
+  isActive    Boolean           @default(true)
+  detections  Detection[]
+  batches     InspectionBatch[]
+}
+
+model Camera {
+  id              String       @id @default(uuid())
+  name            String
+  location        String?
+  sourceType      String       @default("BROWSER")
+  status          String       @default("OFFLINE")
+  lastConnectedAt DateTime?
+  inspections     Inspection[]
+}
+
+model InspectionBatch {
+  id           String       @id @default(uuid())
+  batchNumber  String       @unique
+  supplierName String
+  fruitTypeId  String?
+  operatorId   String
+  startedAt    DateTime     @default(now())
+  completedAt  DateTime?
+  status       BatchStatus  @default(OPEN)
+  decision     Decision?
+  fruitType    FruitType?   @relation(fields: [fruitTypeId], references: [id])
+  operator     User         @relation(fields: [operatorId], references: [id])
+  inspections  Inspection[]
+
+  @@index([supplierName, startedAt])
+}
+
+model Inspection {
+  id                 String           @id @default(uuid())
+  batchId            String?
+  userId             String
+  cameraId           String?
+  sourceType         SourceType
+  originalImagePath  String?
+  annotatedImagePath String?
+  totalFruits        Int              @default(0)
+  freshCount         Int              @default(0)
+  damagedCount       Int              @default(0)
+  rottenCount        Int              @default(0)
+  uncertainCount     Int              @default(0)
+  inferenceTimeMs    Float
+  modelVersion       String
+  status             String           @default("COMPLETED")
+  createdAt          DateTime         @default(now())
+  batch              InspectionBatch? @relation(fields: [batchId], references: [id])
+  user               User             @relation(fields: [userId], references: [id])
+  camera             Camera?          @relation(fields: [cameraId], references: [id])
+  detections         Detection[]
+  alerts             Alert[]
+
+  @@index([createdAt])
+  @@index([userId, createdAt])
+  @@index([batchId, createdAt])
+}
+
+model Detection {
+  id                      String       @id @default(uuid())
+  inspectionId            String
+  fruitTypeId             String?
+  qualityStatus           Quality
+  originalQuality         Quality?
+  uncertaintyReason       String?
+  confidence              Float
+  boundingBox             Json
+  segmentationReference   String?
+  visibleDefectPercentage Float?
+  trackingId              String?
+  reviewStatus            ReviewStatus @default(PENDING)
+  reviewedById            String?
+  reviewedAt              DateTime?
+  correctedFruitType      String?
+  correctedQuality        Quality?
+  reviewNotes             String?
+  flagged                 Boolean      @default(false)
+  createdAt               DateTime     @default(now())
+  inspection              Inspection   @relation(fields: [inspectionId], references: [id], onDelete: Cascade)
+  fruitType               FruitType?   @relation(fields: [fruitTypeId], references: [id])
+  reviewedBy              User?        @relation("Reviewer", fields: [reviewedById], references: [id])
+
+  @@index([inspectionId])
+  @@index([qualityStatus, createdAt])
+}
+
+model Alert {
+  id               String        @id @default(uuid())
+  inspectionId     String?
+  type             String
+  severity         AlertSeverity
+  message          String
+  status           AlertStatus   @default(OPEN)
+  acknowledgedById String?
+  createdAt        DateTime      @default(now())
+  resolvedAt       DateTime?
+  inspection       Inspection?   @relation(fields: [inspectionId], references: [id])
+  acknowledgedBy   User?         @relation("Acknowledger", fields: [acknowledgedById], references: [id])
+
+  @@index([status, createdAt])
+}
+
+model ModelVersion {
+  id               String   @id @default(uuid())
+  name             String
+  version          String   @unique
+  taskType         String
+  weightsReference String?
+  metrics          Json?
+  supportedClasses Json
+  isActive         Boolean  @default(false)
+  createdAt        DateTime @default(now())
+}
+
+model Report {
+  id            String   @id @default(uuid())
+  generatedById String
+  reportType    String
+  dateRange     Json
+  filePath      String?
+  createdAt     DateTime @default(now())
+  generatedBy   User     @relation(fields: [generatedById], references: [id])
+}
+
+model SystemSetting {
+  id        String   @id @default(uuid())
+  key       String   @unique
+  value     Json
+  updatedAt DateTime @updatedAt
+}
+
+model AuditLog {
+  id         String   @id @default(uuid())
+  userId     String?
+  action     String
+  entityType String
+  entityId   String?
+  metadata   Json?
+  createdAt  DateTime @default(now())
+  user       User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([createdAt])
+  @@index([entityType, entityId])
+}

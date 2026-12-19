@@ -1,0 +1,149 @@
+{
+  "checkpoint_sha256": "e2a5151d0e04098ab3f82a09442c99dd9f7d0a58c58356ec3c5d383e015b0ddc",
+  "classes": {
+    "0": "fresh_apple",
+    "1": "rotten_apple",
+    "2": "fresh_banana",
+    "3": "rotten_banana",
+    "4": "fresh_orange",
+    "5": "rotten_orange"
+  },
+  "split": "previously held-out test, used in earlier testing; capture provenance unknown",
+  "image_size": 416,
+  "nms_iou": 0.7,
+  "ap_confidence_floor": 0.001,
+  "precision_recall_note": "Ultralytics selects a shared best mean F1 operating point; these are not the 0.8 application threshold.",
+  "confusion_matrix_note": "Rows are predictions, columns are ground truth; background is last. Ultralytics confusion threshold 0.25 and IoU match 0.45.",
+  "metrics": {
+    "precision": 0.9734119238226345,
+    "recall": 0.9981884057971014,
+    "f1_from_mean_precision_recall": 0.9856444856770821,
+    "mAP50": 0.9941169878978037,
+    "mAP50_95": 0.9746895718516805
+  },
+  "per_class": [
+    {
+      "class": "fresh_apple",
+      "precision": 0.9665845812448846,
+      "recall": 1.0,
+      "f1": 0.9830083999062157,
+      "ap50": 0.995,
+      "ap50_95": 0.9890227137086096
+    },
+    {
+      "class": "rotten_apple",
+      "precision": 0.9968817528398048,
+      "recall": 1.0,
+      "f1": 0.9984384417576251,
+      "ap50": 0.995,
+      "ap50_95": 0.9949999999999999
+    },
+    {
+      "class": "fresh_banana",
+      "precision": 0.9909667832548457,
+      "recall": 1.0,
+      "f1": 0.9954628993205066,
+      "ap50": 0.995,
+      "ap50_95": 0.9660942219345395
+    },
+    {
+      "class": "rotten_banana",
+      "precision": 0.9903680062702797,
+      "recall": 1.0,
+      "f1": 0.9951606970673883,
+      "ap50": 0.995,
+      "ap50_95": 0.9333413779305658
+    },
+    {
+      "class": "fresh_orange",
+      "precision": 0.9555839599331694,
+      "recall": 0.9891304347826086,
+      "f1": 0.972067857705269,
+      "ap50": 0.989701927386822,
+      "ap50_95": 0.9696791175363698
+    },
+    {
+      "class": "rotten_orange",
+      "precision": 0.9400864593928232,
+      "recall": 1.0,
+      "f1": 0.9691181079497211,
+      "ap50": 0.995,
+      "ap50_95": 0.9949999999999999
+    }
+  ],
+  "confusion_matrix": [
+    [
+      46,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    [
+      0,
+      22,
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    [
+      0,
+      0,
+      87,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      88,
+      0,
+      0,
+      1
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      91,
+      0,
+      4
+    ],
+    [
+      0,
+      1,
+      0,
+      0,
+      0,
+      26,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0
+    ]
+  ],
+  "confusion_labels": [
+    "fresh_apple",
+    "rotten_apple",
+    "fresh_banana",
+    "rotten_banana",
+    "fresh_orange",
+    "rotten_orange",
+    "background"
+  ],
+  "limitations": "No specimen/capture-sequence metadata, no damaged labels, and test set was previously used; no independent external validation."
+}

@@ -1,0 +1,5 @@
+# Deployment and local containers
+
+Docker Compose files are provided but have not been built or run: Docker was unavailable during implementation. They are templates and are not production-ready. Provision an independent environment, set POSTGRES_PASSWORD and a random JWT_SECRET of at least 32 characters, and run `docker compose up --build`. From a separate shell, apply the migration with `docker compose exec backend npx prisma migrate deploy`. Set SEED_ADMIN_EMAIL and SEED_ADMIN_PASSWORD (at least 12 characters) in the execution environment when running the seed; no account is hardcoded. No trained weights are bundled.
+
+Before production: conduct a security review; implement distributed throttling and CSRF-safe refresh sessions, TLS and external secret management, backups and restore drills, retention, queue and worker isolation, observability, audit coverage, reliable deployment migrations, and full tests. The production template binds its proxy to loopback and does not expose the internal AI, DB, Redis or backend ports. The Redis container is provisioned but currently unused.

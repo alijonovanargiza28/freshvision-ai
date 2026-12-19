@@ -1,0 +1,194 @@
+{
+  "images": 1982,
+  "images_by_split": {
+    "train": 1387,
+    "val": 397,
+    "test": 198
+  },
+  "object_counts_by_split": {
+    "train:fresh_apple": 504,
+    "train:rotten_orange": 231,
+    "train:rotten_banana": 540,
+    "train:fresh_banana": 551,
+    "train:rotten_apple": 122,
+    "train:fresh_orange": 509,
+    "val:fresh_apple": 155,
+    "val:rotten_banana": 152,
+    "val:fresh_banana": 169,
+    "val:rotten_orange": 70,
+    "val:rotten_apple": 34,
+    "val:fresh_orange": 128,
+    "test:rotten_banana": 88,
+    "test:fresh_banana": 87,
+    "test:rotten_orange": 26,
+    "test:rotten_apple": 23,
+    "test:fresh_orange": 92,
+    "test:fresh_apple": 46
+  },
+  "conversion_errors": [],
+  "exact_duplicate_groups_within_subset": 105,
+  "exact_duplicate_groups_cross_split": 0,
+  "duplicate_hash_groups_with_different_label_text": 105,
+  "cross_split_dhash_pairs_by_distance_0_to_8": {
+    "5": 142,
+    "6": 404,
+    "7": 597,
+    "8": 952
+  },
+  "near_duplicate_candidate_examples": [
+    {
+      "distance": 7,
+      "a": "ml/datasets/exploratory-yolo/images/val/1.jpg",
+      "b": "ml/datasets/exploratory-yolo/images/train/1207.jpg"
+    },
+    {
+      "distance": 6,
+      "a": "ml/datasets/exploratory-yolo/images/val/1.jpg",
+      "b": "ml/datasets/exploratory-yolo/images/train/1214.jpg"
+    },
+    {
+      "distance": 7,
+      "a": "ml/datasets/exploratory-yolo/images/val/1.jpg",
+      "b": "ml/datasets/exploratory-yolo/images/train/1368.jpg"
+    },
+    {
+      "distance": 6,
+      "a": "ml/datasets/exploratory-yolo/images/val/1.jpg",
+      "b": "ml/datasets/exploratory-yolo/images/train/1372.jpg"
+    },
+    {
+      "distance": 5,
+      "a": "ml/datasets/exploratory-yolo/images/val/1.jpg",
+      "b": "ml/datasets/exploratory-yolo/images/train/1425.jpg"
+    },
+    {
+      "distance": 8,
+      "a": "ml/datasets/exploratory-yolo/images/val/1.jpg",
+      "b": "ml/datasets/exploratory-yolo/images/train/1450.jpg"
+    },
+    {
+      "distance": 8,
+      "a": "ml/datasets/exploratory-yolo/images/val/1.jpg",
+      "b": "ml/datasets/exploratory-yolo/images/train/1574.jpg"
+    },
+    {
+      "distance": 6,
+      "a": "ml/datasets/exploratory-yolo/images/val/1.jpg",
+      "b": "ml/datasets/exploratory-yolo/images/train/1575.jpg"
+    },
+    {
+      "distance": 8,
+      "a": "ml/datasets/exploratory-yolo/images/val/1.jpg",
+      "b": "ml/datasets/exploratory-yolo/images/train/1611.jpg"
+    },
+    {
+      "distance": 6,
+      "a": "ml/datasets/exploratory-yolo/images/val/1.jpg",
+      "b": "ml/datasets/exploratory-yolo/images/train/1650.jpg"
+    },
+    {
+      "distance": 6,
+      "a": "ml/datasets/exploratory-yolo/images/val/1.jpg",
+      "b": "ml/datasets/exploratory-yolo/images/train/216.jpg"
+    },
+    {
+      "distance": 8,
+      "a": "ml/datasets/exploratory-yolo/images/val/1.jpg",
+      "b": "ml/datasets/exploratory-yolo/images/train/278.jpg"
+    },
+    {
+      "distance": 6,
+      "a": "ml/datasets/exploratory-yolo/images/val/1.jpg",
+      "b": "ml/datasets/exploratory-yolo/images/train/289.jpg"
+    },
+    {
+      "distance": 6,
+      "a": "ml/datasets/exploratory-yolo/images/val/1.jpg",
+      "b": "ml/datasets/exploratory-yolo/images/train/350.jpg"
+    },
+    {
+      "distance": 8,
+      "a": "ml/datasets/exploratory-yolo/images/val/1.jpg",
+      "b": "ml/datasets/exploratory-yolo/images/train/367.jpg"
+    },
+    {
+      "distance": 7,
+      "a": "ml/datasets/exploratory-yolo/images/val/1.jpg",
+      "b": "ml/datasets/exploratory-yolo/images/train/385.jpg"
+    },
+    {
+      "distance": 8,
+      "a": "ml/datasets/exploratory-yolo/images/val/1.jpg",
+      "b": "ml/datasets/exploratory-yolo/images/train/388.jpg"
+    },
+    {
+      "distance": 6,
+      "a": "ml/datasets/exploratory-yolo/images/val/1.jpg",
+      "b": "ml/datasets/exploratory-yolo/images/train/6.jpg"
+    },
+    {
+      "distance": 7,
+      "a": "ml/datasets/exploratory-yolo/images/val/1.jpg",
+      "b": "ml/datasets/exploratory-yolo/images/train/755.jpg"
+    },
+    {
+      "distance": 6,
+      "a": "ml/datasets/exploratory-yolo/images/val/1.jpg",
+      "b": "ml/datasets/exploratory-yolo/images/train/76.jpg"
+    },
+    {
+      "distance": 5,
+      "a": "ml/datasets/exploratory-yolo/images/val/1.jpg",
+      "b": "ml/datasets/exploratory-yolo/images/train/778.jpg"
+    },
+    {
+      "distance": 6,
+      "a": "ml/datasets/exploratory-yolo/images/val/1.jpg",
+      "b": "ml/datasets/exploratory-yolo/images/train/83.jpg"
+    },
+    {
+      "distance": 8,
+      "a": "ml/datasets/exploratory-yolo/images/val/1014.jpg",
+      "b": "ml/datasets/exploratory-yolo/images/train/1106.jpg"
+    },
+    {
+      "distance": 8,
+      "a": "ml/datasets/exploratory-yolo/images/val/1014.jpg",
+      "b": "ml/datasets/exploratory-yolo/images/train/228.jpg"
+    },
+    {
+      "distance": 8,
+      "a": "ml/datasets/exploratory-yolo/images/val/1028.jpg",
+      "b": "ml/datasets/exploratory-yolo/images/train/1037.jpg"
+    },
+    {
+      "distance": 8,
+      "a": "ml/datasets/exploratory-yolo/images/val/1028.jpg",
+      "b": "ml/datasets/exploratory-yolo/images/train/1079.jpg"
+    },
+    {
+      "distance": 8,
+      "a": "ml/datasets/exploratory-yolo/images/val/1028.jpg",
+      "b": "ml/datasets/exploratory-yolo/images/train/1139.jpg"
+    },
+    {
+      "distance": 8,
+      "a": "ml/datasets/exploratory-yolo/images/val/1028.jpg",
+      "b": "ml/datasets/exploratory-yolo/images/train/1175.jpg"
+    },
+    {
+      "distance": 8,
+      "a": "ml/datasets/exploratory-yolo/images/val/1028.jpg",
+      "b": "ml/datasets/exploratory-yolo/images/train/207.jpg"
+    },
+    {
+      "distance": 8,
+      "a": "ml/datasets/exploratory-yolo/images/val/1028.jpg",
+      "b": "ml/datasets/exploratory-yolo/images/train/260.jpg"
+    }
+  ],
+  "truncated_objects": 949,
+  "difficult_objects": 0,
+  "unique_dimensions": 220,
+  "limitations": "dHash collisions and near matches are only candidates; no specimen or sequence metadata is available."
+}

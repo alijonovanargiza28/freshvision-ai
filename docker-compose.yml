@@ -1,0 +1,57 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: freshvision
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+      POSTGRES_DB: freshvision
+    volumes: ["freshvision-db:/var/lib/postgresql/data"]
+    ports: ["127.0.0.1:5433:5432"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U freshvision -d freshvision"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes: ["freshvision-redis:/data"]
+    ports: ["127.0.0.1:6380:6379"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+  ai:
+    build: ./ai-service
+    environment:
+      MODEL_WEIGHTS: ${MODEL_WEIGHTS_CONTAINER:-}
+      MODEL_VERSION: ${MODEL_VERSION:-unconfigured}
+    volumes: ["./ml/models:/models:ro"]
+    ports: ["127.0.0.1:8100:8100"]
+  backend:
+    build: ./backend
+    environment:
+      DATABASE_URL: postgresql://freshvision:${POSTGRES_PASSWORD}@postgres:5432/freshvision
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET}
+      AI_SERVICE_URL: http://ai:8100
+      INSPECTION_STORAGE_DIR: /data/inspections
+      HOST: 0.0.0.0
+      FRONTEND_ORIGIN: http://localhost:3100
+    volumes: ["freshvision-images:/data/inspections"]
+    depends_on:
+      postgres: {condition: service_healthy}
+      ai: {condition: service_started}
+    ports: ["127.0.0.1:4100:4100"]
+  frontend:
+    build: ./frontend
+    environment:
+      AI_SERVICE_URL: http://ai:8100
+      BACKEND_URL: http://backend:4100
+      HOSTNAME: 0.0.0.0
+    depends_on: [backend]
+    ports: ["127.0.0.1:3100:3100"]
+volumes:
+  freshvision-db:
+  freshvision-redis:
+  freshvision-images:

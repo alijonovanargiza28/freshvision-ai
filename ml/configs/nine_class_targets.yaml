@@ -1,0 +1,12 @@
+# Target class IDs for a future manually validated dataset. Not a dataset YAML.
+# Source label mappings must be reviewed; e.g. "ripe" is not automatically "fresh".
+names:
+  0: fresh_apple
+  1: damaged_apple
+  2: rotten_apple
+  3: fresh_banana
+  4: damaged_banana
+  5: rotten_banana
+  6: fresh_orange
+  7: damaged_orange
+  8: rotten_orange

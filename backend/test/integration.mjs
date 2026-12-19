@@ -1,0 +1,22 @@
+import {readFileSync} from 'node:fs';
+import {randomBytes} from 'node:crypto';
+import assert from 'node:assert/strict';
+const base='http://127.0.0.1:4100/api';
+async function req(path,method='GET',body,token){const r=await fetch(base+path,{method,headers:{...(body?{'content-type':'application/json'}:{}),...(token?{authorization:`Bearer ${token}`}:{})},...(body?{body:JSON.stringify(body)}:{})});let data;try{data=await r.json()}catch{data=null};return {status:r.status,data}}
+const secret=readFileSync('../.runtime/admin-secret','utf8').trim();
+assert.equal((await req('/health')).status,200);
+assert.equal((await req('/users')).status,401);
+assert.equal((await req('/auth/login','POST',{email:'admin@freshvision.local',password:'wrong-password'})).status,401);
+const admin=await req('/auth/login','POST',{email:'admin@freshvision.local',password:secret});assert.equal(admin.status,201);
+const suffix=randomBytes(6).toString('hex'), password=randomBytes(18).toString('hex'),email=`operator-${suffix}@freshvision.local`;
+const created=await req('/users','POST',{name:'Integration test',email,password,role:'OPERATOR'},admin.data.accessToken);assert.equal(created.status,201);
+const operator=await req('/auth/login','POST',{email,password});assert.equal(operator.status,201);
+assert.equal((await req('/users','GET',undefined,operator.data.accessToken)).status,403);
+assert.equal((await req('/analytics/overview','GET',undefined,operator.data.accessToken)).status,200);
+const batch=await req('/batches','POST',{supplierName:'Integration test supplier'},operator.data.accessToken);assert.equal(batch.status,201);
+const list=await req('/batches','GET',undefined,operator.data.accessToken);assert.ok(list.data.some(x=>x.id===batch.data.id));
+const rotated=await req('/auth/refresh','POST',{refreshToken:operator.data.refreshToken});assert.equal(rotated.status,201);
+assert.equal((await req('/auth/refresh','POST',{refreshToken:operator.data.refreshToken})).status,401);
+assert.equal((await req('/auth/logout','POST',{refreshToken:rotated.data.refreshToken})).status,201);
+assert.equal((await req('/auth/refresh','POST',{refreshToken:rotated.data.refreshToken})).status,401);
+console.log('Passed: database health, authentication, role denial, persisted batch, refresh rotation/replay and logout. Test operator and batch retained for audit.');
