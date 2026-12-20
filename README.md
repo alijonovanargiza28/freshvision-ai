@@ -34,6 +34,14 @@ Screenshots are not included pending privacy and image-rights review.
 
 `frontend/` interface; `backend/` API and Prisma data model; `ai-service/` inference API and tests; `ml/` preparation and evaluation code; `docs/` research notes. Dataset, runtime outputs, checkpoints and private uploads are excluded.
 
+## Verification (20 December 2026)
+
+The prepared backend checkout passed two analytics unit tests. These tests do not validate the excluded model, live inference, or production readiness. The locked backend dependencies have outstanding high-severity npm advisories; review and remediate them before deployment.
+
+## License
+
+The project is licensed under [AGPL-3.0](LICENSE). Third-party libraries, models and datasets have their own terms. No model weights or datasets are included.
+
 ## Limitations
 
 This is a research prototype, not a production deployment or validated quality-control system. Damaged classes, additional fruit types, unseen environments and out-of-distribution inputs are unsupported or unvalidated. See `MODEL_CARD.md` for a detailed explanation.
